@@ -1,0 +1,119 @@
+<!-- pages/favorite/favorite.wxml -->
+<view class="page-container">
+  
+  <!-- 头部 -->
+  <view class="task-header">
+    <view class="header-left">
+      <text class="header-title">我的收藏</text>
+    </view>
+    <view class="header-right">
+      <view class="delete-all-btn" bindtap="deleteAllFavorite" wx:if="{{favoriteList.length > 0}}">
+        <text>清空全部</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 标签页 -->
+  <view class="tabs">
+    <view 
+      class="tab {{currentTab === 'char' ? 'active' : ''}}" 
+      bindtap="switchTab"
+      data-tab="char"
+    >
+      <text>形近字</text>
+      <text class="tab-count" wx:if="{{charCount > 0}}">{{charCount}}</text>
+    </view>
+    <view 
+      class="tab {{currentTab === 'pinyin' ? 'active' : ''}}" 
+      bindtap="switchTab"
+      data-tab="pinyin"
+    >
+      <text>拼音</text>
+      <text class="tab-count" wx:if="{{pinyinCount > 0}}">{{pinyinCount}}</text>
+    </view>
+    <view 
+      class="tab {{currentTab === 'poem' ? 'active' : ''}}" 
+      bindtap="switchTab"
+      data-tab="poem"
+    >
+      <text>古诗词</text>
+      <text class="tab-count" wx:if="{{poemCount > 0}}">{{poemCount}}</text>
+    </view>
+  </view>
+  
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-animation">
+      <view class="dot-flashing"></view>
+      <text>加载收藏中...</text>
+    </view>
+  </view>
+  
+  <!-- 收藏列表 -->
+  <scroll-view scroll-y class="favorite-list" wx:else>
+    <view 
+      class="favorite-item" 
+      wx:for="{{favoriteList}}" 
+      wx:key="_id"
+      data-item="{{item}}"
+    >
+      <!-- 题目内容 -->
+      <view class="item-header">
+        <view class="item-title">{{item.title}}</view>
+        <view class="item-type" wx:if="{{item.questionType === 'char'}}">形近字</view>
+        <view class="item-type pinyin" wx:elif="{{item.questionType === 'pinyin'}}">拼音</view>
+        <view class="item-type poem" wx:else>古诗词</view>
+      </view>
+      
+      <!-- 收藏内容详情 -->
+      <view class="item-content">
+        <!-- 形近字收藏内容 -->
+        <view wx:if="{{item.questionType === 'char'}}" class="char-content">
+          <view class="char-pair" wx:for="{{item.characters}}" wx:key="char">
+            <text class="char-word">{{item.char}}</text>
+            <text class="arrow">→</text>
+            <text class="correct-word">{{item.correctWord}}</text>
+          </view>
+        </view>
+        
+        <!-- 拼音收藏内容 -->
+        <view wx:elif="{{item.questionType === 'pinyin'}}" class="pinyin-content">
+          <text class="pinyin-word">{{item.word}}</text>
+          <text class="pinyin-correct">正确读音：{{item.correctPinyin}}</text>
+        </view>
+        
+        <!-- 古诗词收藏内容 -->
+        <view wx:else class="poem-content">
+          <text class="poem-title">{{item.poemTitle}}</text>
+          <text class="poem-author">{{item.author}}</text>
+        </view>
+      </view>
+      
+      <!-- 解析说明 -->
+      <view class="item-explain" wx:if="{{item.explain}}">
+        <text class="explain-label">📖 解析：</text>
+        <text class="explain-text">{{item.explain}}</text>
+      </view>
+      
+      <!-- 底部操作 -->
+      <view class="item-footer">
+        <view class="collect-time">收藏时间：{{item.createTime}}</view>
+        <view class="item-actions">
+          <view class="action-btn review" bindtap="goToReview" data-item="{{item}}">查看详情</view>
+          <view class="action-btn remove" bindtap="removeFavorite" data-id="{{item._id}}">取消收藏</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 空状态 - 无收藏时显示 -->
+    <view class="empty-tip" wx:if="{{favoriteList.length === 0}}">
+      <image src="/images/icons/empty.png" class="empty-icon" mode="aspectFit"></image>
+      <text class="empty-title">暂无收藏</text>
+      <text class="empty-desc">遇到喜欢的内容，点击⭐收藏吧</text>
+      <view class="empty-btn" bindtap="goToTask">去挑战</view>
+    </view>
+    
+    <!-- 底部留白 -->
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+</view>

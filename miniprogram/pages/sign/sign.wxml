@@ -1,0 +1,149 @@
+<!-- pages/sign/sign.wxml -->
+<view class="page-container">
+  
+  <!-- 可滚动内容区 -->
+  <scroll-view class="main-content" scroll-y enhanced show-scrollbar="{{false}}" refresher-enabled="{{true}}" refresher-triggered="{{isRefreshing}}" bindrefresherrefresh="onPullDownRefresh">
+    
+    <!-- ========== 1. 吉祥物展示区 ========== -->
+    <view class="pet-section">
+      <view class="pet-card">
+        <!-- 吉祥物图片 -->
+        <view class="pet-animation">
+          <image 
+            src="{{isHappy ? petHappyImage : petSadImage}}" 
+            class="pet-image" 
+            mode="aspectFit"
+          ></image>
+          
+          <!-- 喂食爱心动画 -->
+          <view class="heart-animation" wx:if="{{showHeart}}">
+            <text wx:for="{{hearts}}" wx:key="index" class="heart-item" style="left: {{item.left}}rpx; animation-delay: {{item.delay}}s;">❤️</text>
+          </view>
+        </view>
+        
+        <!-- 宠物名称和改名按钮 -->
+        <view class="pet-name-row">
+          <text class="pet-name">{{petName}}</text>
+          <view class="rename-btn" bindtap="renamePet">
+            <text class="rename-icon">✏️</text>
+          </view>
+        </view>
+        
+        <!-- 宠物心情状态 -->
+        <view class="pet-mood">
+          <text class="mood-text">{{isHappy ? '😊今天又是爱你的一天😊' : '💀俺不中嘞💀'}}</text>
+          <text class="mood-tip" wx:if="{{!isHappy}}">今天还没喂食哦~</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- ========== 2. 宠物商店 ========== -->
+    <view class="shop-section">
+      <view class="section-header">
+        <text class="section-title">🛒 宠物商店</text>
+        <view class="points-badge" bindtap="gotoLogin" wx:if="{{app.globalData.isGuest}}">
+          <text class="points-icon">👤</text>
+          <text class="points-text">游客模式</text>
+        </view>
+        <view class="points-badge" wx:else>
+          <text class="points-icon">⭐</text>
+          <text class="points-text">{{userPoints}} 积分</text>
+        </view>
+      </view>
+      
+      <!-- 3种食物一排 -->
+      <view class="food-grid">
+        <view class="food-item" bindtap="buyFood" data-item="{{foodItems[0]}}">
+          <text class="food-icon">🍎</text>
+          <text class="food-name">苹果</text>
+          <text class="food-price">{{foodItems[0].price}}分</text>
+        </view>
+        <view class="food-item" bindtap="buyFood" data-item="{{foodItems[1]}}">
+          <text class="food-icon">🍖</text>
+          <text class="food-name">烤肉</text>
+          <text class="food-price">{{foodItems[1].price}}分</text>
+        </view>
+        <view class="food-item" bindtap="buyFood" data-item="{{foodItems[2]}}">
+          <text class="food-icon">🎂</text>
+          <text class="food-name">蛋糕</text>
+          <text class="food-price">{{foodItems[2].price}}分</text>
+        </view>
+      </view>
+      
+      <!-- 温馨提示 -->
+      <view class="shop-tip">
+        <text class="tip-text">💡 喂食宠物可以增加好感度，每天记得喂食哦~</text>
+      </view>
+    </view>
+    
+    <!-- ========== 3. 今日任务 ========== -->
+    <view class="task-section">
+      <view class="section-header">
+        <text class="section-title">📋 今日任务</text>
+        <text class="task-tip">完成任务获得积分</text>
+      </view>
+      
+      <view class="task-list">
+        <!-- 形近字任务 -->
+        <view class="task-item {{taskStatus.char ? 'completed' : ''}}" bindtap="goToTask" data-task="char">
+          <view class="task-info">
+            <view class="task-icon">📝</view>
+            <view class="task-detail">
+              <text class="task-name">形近字组词</text>
+              <text class="task-desc">分辨形近字，正确组词</text>
+            </view>
+          </view>
+          <view class="task-reward-area">
+            <text class="task-reward">+10</text>
+            <text class="task-reward-unit">积分</text>
+          </view>
+          <view class="task-status">
+            <text wx:if="{{taskStatus.char}}" class="done">✓</text>
+            <text wx:else class="pending">→</text>
+          </view>
+        </view>
+        
+        <!-- 拼音任务 -->
+        <view class="task-item {{taskStatus.pinyin ? 'completed' : ''}}" bindtap="goToTask" data-task="pinyin">
+          <view class="task-info">
+            <view class="task-icon">🔊</view>
+            <view class="task-detail">
+              <text class="task-name">易错拼音</text>
+              <text class="task-desc">掌握易错字词读音</text>
+            </view>
+          </view>
+          <view class="task-reward-area">
+            <text class="task-reward">+10</text>
+            <text class="task-reward-unit">积分</text>
+          </view>
+          <view class="task-status">
+            <text wx:if="{{taskStatus.pinyin}}" class="done">✓</text>
+            <text wx:else class="pending">→</text>
+          </view>
+        </view>
+        
+        <!-- 古诗词任务 -->
+        <view class="task-item {{taskStatus.poem ? 'completed' : ''}}" bindtap="goToTask" data-task="poem">
+          <view class="task-info">
+            <view class="task-icon">📖</view>
+            <view class="task-detail">
+              <text class="task-name">诗词天地</text>
+              <text class="task-desc">背诵经典古诗词</text>
+            </view>
+          </view>
+          <view class="task-reward-area">
+            <text class="task-reward">+10</text>
+            <text class="task-reward-unit">积分</text>
+          </view>
+          <view class="task-status">
+            <text wx:if="{{taskStatus.poem}}" class="done">✓</text>
+            <text wx:else class="pending">→</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 底部留白 -->
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+</view>

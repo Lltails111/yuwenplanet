@@ -1,0 +1,80 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/grade-select/grade-select",
+    "pages/home/home",
+    "pages/sign/sign",
+    "pages/my/my"
+  ],
+  "subPackages": [
+    {
+      "root": "packageTask",
+      "name": "task",
+      "pages": [
+        "task-char/task-char",
+        "task-pinyin/task-pinyin",
+        "task-poem/task-poem"
+      ]
+    },
+    {
+      "root": "packageUser",
+      "name": "user",
+      "pages": [
+        "wrong-book/wrong-book"
+      ]
+    },
+    {
+      "root": "packageOther",
+      "name": "other",
+      "pages": [
+        "favorite/favorite",
+        "setting/setting"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["task", "user", "other"]
+    },
+    "pages/home/home": {
+      "network": "all",
+      "packages": ["task", "user", "other"]
+    }
+  },
+  "tabBar": {
+    "custom": false,
+    "color": "#999999",
+    "selectedColor": "#4A90E2",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/sign/sign",
+        "text": "签到",
+        "iconPath": "images/sign.png",
+        "selectedIconPath": "images/sign-active.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "images/my.png",
+        "selectedIconPath": "images/my-active.png"
+      }
+    ]
+  },
+  "usingComponents": {},
+  "window": {
+    "navigationBarBackgroundColor": "#D4C8B8",
+    "navigationBarTitleText": "⭐每日语文星球⭐",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

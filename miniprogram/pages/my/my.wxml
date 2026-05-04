@@ -1,0 +1,97 @@
+<!-- pages/my/my.wxml -->
+<view class="page-container">
+  <!-- 背景图 -->
+  <image src="/images/background-my.jpg" class="background-image" mode="aspectFill"></image>
+  
+  <!-- 可滚动内容区 -->
+  <scroll-view class="main-content" scroll-y enhanced show-scrollbar="{{false}}" bindscroll="onPageScroll">
+    
+    <!-- 顶部装饰：水墨山峦 -->
+    <view class="decor-mountains">
+      <view class="mountain-left"></view>
+      <view class="mountain-right"></view>
+      <view class="cloud cloud-1"></view>
+      <view class="cloud cloud-2"></view>
+    </view>
+    
+    <!-- ========== 用户信息卡片（统一卡片） ========== -->
+    <!-- 已登录用户 -->
+    <view class="user-card" wx:if="{{!isGuest}}">
+      <view class="card-border"></view>
+      <view class="user-avatar-wrapper" bindtap="reAuthorize">
+        <image src="{{userInfo.avatarUrl}}" class="user-avatar" mode="aspectFill"></image>
+        <view class="avatar-shadow"></view>
+        <view class="avatar-edit-icon" wx:if="{{!hasUserInfo}}">✏️</view>
+      </view>
+      <view class="user-name-wrapper" bindtap="reAuthorize">
+        <text class="user-name">{{userInfo.nickName}}</text>
+        <text class="edit-hint" wx:if="{{!hasUserInfo}}">点击完善资料</text>
+      </view>
+      <view class="user-signature">学海无涯 · 日有所进</view>
+    </view>
+    
+    <!-- 游客模式卡片 -->
+    <view class="user-card guest-card" wx:else>
+      <view class="card-border"></view>
+      <view class="user-avatar-wrapper guest-avatar">
+        <image src="{{userInfo.avatarUrl}}" class="user-avatar" mode="aspectFill"></image>
+      </view>
+      <view class="user-name-wrapper">
+        <text class="user-name">{{userInfo.nickName}}</text>
+      </view>
+      <view class="guest-tip-text">当前为游客模式，数据不会保存</view>
+      <button class="login-btn" bindtap="doLogin">登录/注册</button>
+    </view>
+    
+    <!-- ========== 三大功能菜单 ========== -->
+    <view class="menu-list">
+      
+      <!-- 错题本 -->
+      <view class="menu-item" bindtap="goToWrongBook">
+        <view class="menu-icon-wrapper">
+          <image src="/images/icons/wrong-book.png" class="menu-icon" mode="aspectFit"></image>
+        </view>
+        <view class="menu-info">
+          <text class="menu-name">错题本</text>
+          <text class="menu-desc">温故知新</text>
+        </view>
+        <view class="menu-arrow">→</view>
+      </view>
+      
+      <!-- 我的收藏 -->
+      <view class="menu-item" bindtap="goToFavorite">
+        <view class="menu-icon-wrapper">
+          <image src="/images/icons/favorite.png" class="menu-icon" mode="aspectFit"></image>
+        </view>
+        <view class="menu-info">
+          <text class="menu-name">我的收藏</text>
+          <text class="menu-desc">珠玑满腹</text>
+        </view>
+        <view class="menu-arrow">→</view>
+      </view>
+      
+      <!-- 设置 -->
+      <view class="menu-item" bindtap="goToSetting">
+        <view class="menu-icon-wrapper">
+          <image src="/images/icons/setting.png" class="menu-icon" mode="aspectFit"></image>
+        </view>
+        <view class="menu-info">
+          <text class="menu-name">设置</text>
+          <text class="menu-desc">笔墨纸砚</text>
+        </view>
+        <view class="menu-arrow">→</view>
+      </view>
+      
+    </view>
+    
+    <!-- 底部诗词落款 -->
+    <view class="poem-colophon">
+      <view class="poem-line">少年易老学难成</view>
+      <view class="poem-line">一寸光阴不可轻</view>
+      <view class="colophon-seal"></view>
+    </view>
+    
+    <!-- 底部留白 -->
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+</view>

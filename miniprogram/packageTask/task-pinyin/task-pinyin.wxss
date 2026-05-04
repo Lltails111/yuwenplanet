@@ -1,0 +1,574 @@
+/* pages/task-pinyin/task-pinyin.wxss */
+
+/* ==================== 基础布局 ==================== */
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #f8f0e6 0%, #f5e6d3 100%);
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 40rpx;
+  background: rgba(255, 248, 240, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 2rpx solid #d4b595;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #8b5a2b;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.select-btn {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #ff9f4b;
+  background: rgba(255, 248, 240, 0.9);
+  padding: 8rpx 24rpx;
+  border-radius: 40rpx;
+  border: 2rpx solid #ff9f4b;
+  font-family: "KaiTi", serif;
+}
+
+.select-btn:active {
+  transform: scale(0.95);
+}
+
+.progress-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ff9f4b;
+  background: rgba(255, 248, 240, 0.9);
+  padding: 8rpx 24rpx;
+  border-radius: 40rpx;
+  border: 2rpx solid #ff9f4b;
+  font-family: "KaiTi", serif;
+}
+
+/* ==================== 主要内容区 ==================== */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 180rpx);
+  overflow: hidden;
+}
+
+.nav-section {
+  padding: 20rpx 30rpx;
+  flex-shrink: 0;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 12rpx 30rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  color: #8b5a2b;
+  backdrop-filter: blur(5px);
+}
+
+.nav-btn:active {
+  transform: scale(0.96);
+}
+
+.progress-badge {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ff9f4b;
+  background: rgba(255, 248, 240, 0.9);
+  padding: 8rpx 32rpx;
+  border-radius: 40rpx;
+  border: 2rpx solid #ff9f4b;
+  font-family: "KaiTi", serif;
+}
+
+.scroll-area {
+  flex: 1;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==================== 题目卡片 ==================== */
+.question-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 40rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+  box-shadow: 0 20rpx 40rpx rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #8b5a2b;
+  margin-bottom: 30rpx;
+  font-family: "KaiTi", serif;
+}
+
+.question-word {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #5c3e20;
+  font-family: "KaiTi", serif;
+  margin-bottom: 20rpx;
+  line-height: 1.4;
+}
+
+.highlight-word {
+  font-size: 32rpx;
+  color: #a67b5b;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx dashed #e0c9b1;
+}
+
+.highlight-char {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ff6b4b;
+  background: rgba(255, 107, 75, 0.1);
+  padding: 4rpx 16rpx;
+  border-radius: 30rpx;
+  margin-left: 12rpx;
+  display: inline-block;
+}
+
+/* pages/task-pinyin/task-pinyin.wxss 中添加 */
+
+/* 收藏按钮样式 */
+.favorite-word {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-top: 20rpx;
+  padding: 16rpx 24rpx;
+  background: rgba(255, 159, 75, 0.1);
+  border-radius: 50rpx;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.favorite-word:active {
+  transform: scale(0.96);
+  background: rgba(255, 159, 75, 0.2);
+}
+
+.favorite-icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.favorite-text {
+  font-size: 28rpx;
+  color: #ff9f4b;
+  font-weight: 500;
+}
+
+/* ==================== 选项区域 ==================== */
+.options-area {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 40rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.area-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #5c3e20;
+  margin-bottom: 30rpx;
+  font-family: "KaiTi", serif;
+  text-align: center;
+}
+
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  background: rgba(245, 240, 230, 0.6);
+  border-radius: 60rpx;
+  border: 2rpx solid #e0c9b1;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.option-item:active {
+  transform: scale(0.98);
+  background: rgba(245, 240, 230, 0.9);
+}
+
+.option-item.selected {
+  border-color: #ff9f4b;
+  background: rgba(255, 159, 75, 0.1);
+  box-shadow: 0 4rpx 12rpx rgba(255, 159, 75, 0.2);
+}
+
+.option-item.correct {
+  border-color: #67c23a;
+  background: rgba(103, 194, 58, 0.1);
+}
+
+.option-item.wrong {
+  border-color: #f56c6c;
+  background: rgba(245, 108, 108, 0.1);
+}
+
+.option-letter {
+  width: 60rpx;
+  height: 60rpx;
+  background: #e0c9b1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #8b5a2b;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.option-item.selected .option-letter {
+  background: #ff9f4b;
+  color: #fff;
+}
+
+.option-item.correct .option-letter {
+  background: #67c23a;
+  color: #fff;
+}
+
+.option-item.wrong .option-letter {
+  background: #f56c6c;
+  color: #fff;
+}
+
+.option-text {
+  flex: 1;
+  font-size: 32rpx;
+  color: #5c3e20;
+  font-family: "KaiTi", serif;
+  letter-spacing: 2rpx;
+}
+
+.option-status {
+  width: 50rpx;
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.status-correct {
+  color: #67c23a;
+}
+
+.status-wrong {
+  color: #f56c6c;
+}
+
+/* ==================== 解析区 ==================== */
+.explain-area {
+  background: rgba(232, 240, 254, 0.9);
+  border-radius: 30rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  border-left: 8rpx solid #638ecb;
+}
+
+.explain-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.explain-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 12rpx;
+}
+
+.explain-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #2b4e7d;
+  font-family: "KaiTi", serif;
+}
+
+.explain-content text {
+  font-size: 28rpx;
+  color: #4a4a4a;
+  line-height: 1.6;
+}
+
+/* ==================== 按钮区域 ==================== */
+.submit-area {
+  padding: 20rpx 30rpx 40rpx;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.submit-btn, .next-btn, .complete-btn {
+  width: 100%;
+  height: 88rpx;
+  font-size: 34rpx;
+  border-radius: 50rpx;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #ff9f4b, #ff6b4b);
+  color: #fff;
+  box-shadow: 0 8rpx 20rpx rgba(255, 107, 75, 0.3);
+}
+
+.submit-btn.disabled {
+  opacity: 0.5;
+  background: #ccc;
+  box-shadow: none;
+}
+
+.submit-btn:active {
+  transform: scale(0.96);
+}
+
+.next-btn {
+  background: linear-gradient(135deg, #67c23a, #95d475);
+  color: #fff;
+  box-shadow: 0 8rpx 20rpx rgba(103, 194, 58, 0.3);
+}
+
+.next-btn:active {
+  transform: scale(0.96);
+}
+
+.complete-btn {
+  background: linear-gradient(135deg, #ff9f4b, #ff6b4b);
+  color: #fff;
+  box-shadow: 0 8rpx 20rpx rgba(255, 107, 75, 0.3);
+}
+
+.complete-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==================== 底部安全区域 ==================== */
+.bottom-safe-area {
+  height: 60rpx;
+}
+
+/* ==================== 抽屉菜单 ==================== */
+.question-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.question-drawer.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+.drawer-content {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 70%;
+  background: #fff8f0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 40rpx 0 0 40rpx;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40rpx 30rpx;
+  border-bottom: 2rpx solid #e0c9b1;
+  background: #f5e6d3;
+}
+
+.drawer-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #8b5a2b;
+  font-family: "KaiTi", serif;
+}
+
+.close-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #a67b5b;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 50%;
+}
+
+.drawer-list {
+  flex: 1;
+  padding: 20rpx;
+}
+
+.question-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  transition: all 0.2s ease;
+}
+
+.question-item.active {
+  background: #ff9f4b;
+}
+
+.question-item.active .item-title {
+  color: #fff;
+}
+
+.item-number {
+  width: 60rpx;
+  height: 60rpx;
+  background: #e0c9b1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #8b5a2b;
+  margin-right: 20rpx;
+}
+
+.active .item-number {
+  background: #fff;
+  color: #ff9f4b;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #5c3e20;
+}
+
+.item-status {
+  width: 50rpx;
+  text-align: center;
+}
+
+.status-done {
+  font-size: 36rpx;
+  color: #67c23a;
+}
+
+.status-pending {
+  font-size: 36rpx;
+  color: #e0c9b1;
+}
+
+/* ==================== 加载动画 ==================== */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+
+.loading-animation {
+  text-align: center;
+}
+
+.loading-animation text {
+  font-size: 28rpx;
+  color: #8b5a2b;
+  margin-top: 20rpx;
+  display: block;
+}
+
+.dot-flashing {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: #ff9f4b;
+  animation: dot-flashing 1s infinite linear alternate;
+  margin: 0 auto 30rpx;
+}
+
+@keyframes dot-flashing {
+  0% { background-color: #ff9f4b; }
+  50%, 100% { background-color: rgba(255, 159, 75, 0.3); }
+}
+
+/* ==================== 大屏适配 ==================== */
+@media screen and (min-width: 768px) {
+  .scroll-area {
+    max-width: 800rpx;
+    margin: 0 auto;
+  }
+  .drawer-content { width: 50%; }
+  .question-word { font-size: 72rpx; }
+  .option-text { font-size: 36rpx; }
+}
+
+/* ==================== 小屏适配 ==================== */
+@media screen and (max-width: 374px) {
+  .task-header { padding: 20rpx 30rpx; }
+  .header-title { font-size: 32rpx; }
+  .question-word { font-size: 44rpx; }
+  .option-text { font-size: 28rpx; }
+  .option-letter { width: 48rpx; height: 48rpx; font-size: 28rpx; }
+  .drawer-content { width: 80%; }
+}

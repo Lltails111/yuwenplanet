@@ -1,0 +1,196 @@
+<!-- pages/task-poem/task-poem.wxml -->
+<view class="page-container">
+  
+  <!-- 头部 -->
+  <view class="task-header">
+    <view class="header-left">
+      <text class="header-title">诗词天地</text>
+    </view>
+    <view class="header-right">
+      <view class="select-btn" bindtap="toggleQuestionList">
+        <text>📚 选题</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 题目列表抽屉 -->
+  <view class="question-drawer {{showQuestionList ? 'show' : ''}}" catchtap="toggleQuestionList">
+    <view class="drawer-content" catchtap>
+      <view class="drawer-header">
+        <text class="drawer-title">📖 题目列表</text>
+        <view class="close-btn" bindtap="toggleQuestionList">✕</view>
+      </view>
+      <scroll-view scroll-y class="drawer-list">
+        <view 
+          class="question-item {{item.index === currentIndex ? 'active' : ''}} {{item.isAnswered ? 'answered' : ''}}"
+          wx:for="{{questionList}}"
+          wx:key="index"
+          data-index="{{item.index}}"
+          bindtap="goToQuestion"
+        >
+          <view class="item-number">{{item.index + 1}}</view>
+          <view class="item-info">
+            <text class="item-title">{{item.title}}</text>
+            <text class="item-author">{{item.author}}</text>
+          </view>
+          <view class="item-status">
+            <text wx:if="{{item.isAnswered}}" class="status-done">✓</text>
+            <text wx:else class="status-pending">○</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+  
+  <!-- 加载中状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-animation">
+      <view class="dot-flashing"></view>
+      <text>诗词加载中...</text>
+    </view>
+  </view>
+  
+  <!-- 主要内容区 -->
+  <view class="main-content" wx:else>
+    
+    <!-- 上下题导航 -->
+    <view class="nav-buttons">
+      <view class="nav-btn prev" bindtap="prevQuestion">
+        <text>〈 上一题</text>
+      </view>
+      <view class="nav-btn next" bindtap="nextQuestion">
+        <text>下一题 〉</text>
+      </view>
+    </view>
+    
+    <!-- 可滚动内容区 -->
+    <scroll-view 
+      scroll-y 
+      class="scroll-area" 
+      enhanced="{{true}}"
+      scroll-with-animation="{{true}}"
+      enable-flex="{{true}}"
+      show-scrollbar="{{true}}"
+      scroll-top="{{scrollTop}}"
+      style="padding-bottom: {{keyboardHeight + 20}}px"
+    >
+      
+      <!-- 诗词区 -->
+      <view class="poem-section">
+       
+        <!-- 诗词标题和作者 -->
+        <view class="poem-header">
+          <text class="poem-title">{{currentQuestion.poemTitle}}</text>
+          <text class="poem-author">〔{{currentQuestion.author}}〕</text>
+          <text class="poem-dynasty" wx:if="{{currentQuestion.dynasty}}">{{currentQuestion.dynasty}}</text>
+        </view>
+        
+        <!-- 诗词内容填空区 - 修复长输入问题 -->
+        <view class="poem-content">
+          <view class="poem-line" wx:for="{{poemLines}}" wx:key="index" wx:for-item="line" wx:for-index="lineIdx">
+            <view class="poem-segment" wx:for="{{line.segments}}" wx:key="segIndex" wx:for-item="segment" wx:for-index="segIdx">
+              <!-- 普通文字 -->
+              <text wx:if="{{segment.type === 'text'}}">{{segment.content}}</text>
+              
+              <!-- 填空输入框（答题前）- 修复：不限制maxlength，支持长文本 -->
+              <input wx:elif="{{segment.type === 'blank' && !showAnswer}}"
+                     id="blank-input-{{lineIdx}}-{{segIdx}}"
+                     class="blank-input {{segment.userAnswer ? 'filled' : ''}}"
+                     type="text"
+                     placeholder="______"
+                     placeholder-class="input-placeholder"
+                     bindinput="onBlankInput"
+                     bindfocus="onBlankFocus"
+                     bindblur="onBlankBlur"
+                     data-line-idx="{{lineIdx}}"
+                     data-seg-idx="{{segIdx}}"
+                     data-blank-index="{{segment.blankIndex}}"
+                     value="{{segment.userAnswer}}"
+                     cursor-spacing="150"
+                     adjust-position="{{true}}"
+                     hold-keyboard="{{false}}"
+                     confirm-type="next"
+                     confirm-hold="{{false}}"
+              />
+              
+              <!-- 答案显示（答题后） -->
+              <view wx:elif="{{segment.type === 'blank' && showAnswer}}" class="blank-answer-wrapper">
+                <text class="blank-answer {{segment.userAnswer === segment.answer ? 'correct' : 'wrong'}}">
+                  {{segment.userAnswer || '____'}}
+                </text>
+                <text wx:if="{{showCorrectAnswers && segment.userAnswer !== segment.answer}}" class="correct-answer">
+                  (正确答案：{{segment.answer}})
+                </text>
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 收藏按钮 -->
+        <view class="favorite-word" bindtap="toggleFavorite">
+          <image src="/images/icons/{{isFavorite ? 'star-filled' : 'star'}}.png" class="favorite-icon"></image>
+          <text class="favorite-text">{{isFavorite ? '已收藏' : '收藏本题'}}</text>
+        </view>
+        
+      </view>
+      
+      <!-- 作者简介区 -->
+      <view class="author-section" wx:if="{{poetInfo}}">
+        <view class="section-divider">
+          <text class="divider-text">作者简介</text>
+        </view>
+        
+        <view class="author-card">
+          <view class="author-header">
+            <view class="author-title">
+              <text class="author-name">{{poetInfo.name}}</text>
+              <text class="author-dynasty">{{poetInfo.dynasty}}</text>
+            </view>
+          </view>
+          
+          <view class="author-tabs">
+            <view class="tab {{currentTab === 'intro' ? 'active' : ''}}" bindtap="switchTab" data-tab="intro">简介</view>
+            <view class="tab {{currentTab === 'life' ? 'active' : ''}}" bindtap="switchTab" data-tab="life">生平</view>
+          </view>
+          
+          <view class="tab-content" wx:if="{{currentTab === 'intro'}}">
+            <text class="intro-text">{{poetInfo.intro}}</text>
+          </view>
+          
+          <view class="tab-content" wx:if="{{currentTab === 'life'}}">
+            <view class="life-timeline">
+              <view class="timeline-item" wx:for="{{poetInfo.lifeStory}}" wx:key="index">
+                <view class="timeline-year">{{item.year}}</view>
+                <view class="timeline-desc">{{item.desc}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 按钮区 -->
+      <view class="button-area">
+        <button class="submit-btn" 
+                wx:if="{{!showAnswer}}"
+                disabled="{{!canSubmit}}"
+                bindtap="submitAnswer">
+          提交答案
+        </button>
+        
+        <view class="result-buttons" wx:if="{{showAnswer}}">
+          <button class="next-btn" bindtap="nextQuestion" wx:if="{{currentIndex < totalCount - 1}}">
+            下一题
+          </button>
+          <button class="complete-btn" wx:else bindtap="completeTask">
+            完成挑战
+          </button>
+        </view>
+      </view>
+      
+      <!-- 底部安全区域占位 -->
+      <view class="bottom-safe-area"></view>
+      
+    </scroll-view>
+  </view>
+  
+</view>

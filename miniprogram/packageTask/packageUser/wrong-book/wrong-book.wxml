@@ -1,0 +1,99 @@
+<!-- pages/wrong-book/wrong-book.wxml -->
+<view class="page-container">
+  
+  <!-- 头部 -->
+  <view class="task-header">
+    <view class="header-left">
+      <text class="header-title">错题本</text>
+    </view>
+    <view class="header-right">
+      <view class="delete-all-btn" bindtap="deleteAllWrong" wx:if="{{wrongList.length > 0}}">
+        <text>清空全部</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 标签页 -->
+  <view class="tabs">
+    <view 
+      class="tab {{currentTab === 'char' ? 'active' : ''}}" 
+      bindtap="switchTab"
+      data-tab="char"
+    >
+      <text>形近字</text>
+      <text class="tab-count" wx:if="{{charCount > 0}}">{{charCount}}</text>
+    </view>
+    <view 
+      class="tab {{currentTab === 'pinyin' ? 'active' : ''}}" 
+      bindtap="switchTab"
+      data-tab="pinyin"
+    >
+      <text>拼音</text>
+      <text class="tab-count" wx:if="{{pinyinCount > 0}}">{{pinyinCount}}</text>
+    </view>
+    <view 
+      class="tab {{currentTab === 'poem' ? 'active' : ''}}" 
+      bindtap="switchTab"
+      data-tab="poem"
+    >
+      <text>古诗词</text>
+      <text class="tab-count" wx:if="{{poemCount > 0}}">{{poemCount}}</text>
+    </view>
+  </view>
+  
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-animation">
+      <view class="dot-flashing"></view>
+      <text>加载错题中...</text>
+    </view>
+  </view>
+  
+  <!-- 错题列表 -->
+  <scroll-view scroll-y class="wrong-list" wx:else>
+    <view 
+      class="wrong-item" 
+      wx:for="{{wrongList}}" 
+      wx:key="_id"
+      data-item="{{item}}"
+    >
+      <!-- 题目内容 -->
+      <view class="item-header">
+        <view class="item-title">{{item.questionContent}}</view>
+        <view class="item-badge">错误{{item.wrongCount}}次</view>
+      </view>
+      
+      <!-- 答案对比 -->
+      <view class="item-answer">
+        <view class="answer-row">
+          <text class="label">你的答案：</text>
+          <text class="user-answer">{{item.userAnswer}}</text>
+        </view>
+        <view class="answer-row">
+          <text class="label">正确答案：</text>
+          <text class="correct-answer">{{item.correctAnswer}}</text>
+        </view>
+      </view>
+      
+      <!-- 最后错误时间 -->
+      <view class="item-footer">
+        <view class="wrong-time">最后错误：{{item.lastWrongTime}}</view>
+        <view class="item-actions">
+          <view class="action-btn practice" bindtap="rePractice" data-item="{{item}}">重新练习</view>
+          <view class="action-btn remove" bindtap="removeWrong" data-id="{{item._id}}">移除</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 空状态 - 无错题时显示 -->
+    <view class="empty-tip" wx:if="{{wrongList.length === 0}}">
+      <image src="/images/icons/empty.png" class="empty-icon" mode="aspectFit"></image>
+      <text class="empty-title">暂无错题</text>
+      <text class="empty-desc">完成挑战后，错题会自动收录到这里</text>
+      <view class="empty-btn" bindtap="goToTask">去挑战</view>
+    </view>
+    
+    <!-- 底部留白 -->
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+</view>

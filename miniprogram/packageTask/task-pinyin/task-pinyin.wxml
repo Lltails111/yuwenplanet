@@ -1,0 +1,151 @@
+<!-- pages/task-pinyin/task-pinyin.wxml -->
+<view class="page-container">
+  
+  <!-- 头部 -->
+  <view class="task-header">
+    <view class="header-left">
+      <text class="header-title">易错拼音</text>
+    </view>
+    <view class="header-right">
+      <view class="select-btn" bindtap="toggleQuestionList">
+        <text>📚 选题</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 题目列表抽屉 -->
+  <view class="question-drawer {{showQuestionList ? 'show' : ''}}" catchtap="toggleQuestionList">
+    <view class="drawer-content" catchtap>
+      <view class="drawer-header">
+        <text class="drawer-title">📖 题目列表</text>
+        <view class="close-btn" bindtap="toggleQuestionList">✕</view>
+      </view>
+      <scroll-view scroll-y class="drawer-list">
+        <view 
+          class="question-item {{item.index === currentIndex ? 'active' : ''}} {{item.isAnswered ? 'answered' : ''}}"
+          wx:for="{{questionList}}"
+          wx:key="index"
+          data-index="{{item.index}}"
+          bindtap="goToQuestion"
+        >
+          <view class="item-number">{{item.index + 1}}</view>
+          <view class="item-info">
+            <text class="item-title">{{item.title}}</text>
+          </view>
+          <view class="item-status">
+            <text wx:if="{{item.isAnswered}}" class="status-done">✓</text>
+            <text wx:else class="status-pending">○</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+  
+  <!-- 加载中状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-animation">
+      <view class="dot-flashing"></view>
+      <text>题目加载中...</text>
+    </view>
+  </view>
+  
+  <!-- 主要内容区 -->
+  <view class="main-content" wx:else>
+    
+    <!-- 进度和导航 -->
+    <view class="nav-section">
+      <view class="nav-buttons">
+        <view class="nav-btn prev" bindtap="prevQuestion">
+          <text>〈 上一题</text>
+        </view>
+        <view class="progress-badge">{{currentIndex + 1}}/{{totalCount}}</view>
+        <view class="nav-btn next" bindtap="nextQuestion">
+          <text>下一题 〉</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 滚动内容区 -->
+    <scroll-view scroll-y class="scroll-area" enhanced="{{true}}" enable-flex="{{true}}">
+      
+      <!-- 题目卡片 -->
+      <view class="question-card">
+        <view class="card-title">📖 请选择正确的拼音</view>
+        <view class="question-word">{{currentQuestion.word}}</view>
+        
+        <!-- 收藏按钮（替换原来的加点字） -->
+        <view class="favorite-word" bindtap="toggleFavorite">
+          <image src="/images/icons/{{isFavorite ? 'star-filled' : 'star'}}.png" class="favorite-icon"></image>
+          <text class="favorite-text">{{isFavorite ? '已收藏' : '收藏本题'}}</text>
+        </view>
+      </view>
+      
+      <!-- 选项区 -->
+      <view class="options-area">
+        <view class="area-title">✨ 请选择正确答案</view>
+        <view class="options-grid">
+          <view 
+            class="option-item {{selectedOption === index ? 'selected' : ''}} {{showAnswer && index === correctIndex ? 'correct' : ''}} {{showAnswer && selectedOption === index && selectedOption !== correctIndex ? 'wrong' : ''}}"
+            wx:for="{{currentQuestion.options}}"
+            wx:key="index"
+            bindtap="selectOption"
+            data-index="{{index}}"
+          >
+            <view class="option-letter">{{letters[index]}}</view>
+            <text class="option-text">{{item}}</text>
+            <view class="option-status" wx:if="{{showAnswer}}">
+              <text wx:if="{{index === correctIndex}}" class="status-correct">✓</text>
+              <text wx:elif="{{selectedOption === index && selectedOption !== correctIndex}}" class="status-wrong">✗</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 答案解析区（答题后显示） -->
+      <view class="explain-area" wx:if="{{showAnswer}}">
+        <view class="explain-header">
+          <image src="/images/icons/explain.png" class="explain-icon"></image>
+          <text class="explain-title">📝 解析</text>
+        </view>
+        <view class="explain-content">
+          <text>{{currentQuestion.explain}}</text>
+        </view>
+      </view>
+      
+      <!-- 底部安全区域 -->
+      <view class="bottom-safe-area"></view>
+      
+    </scroll-view>
+    
+    <!-- 按钮区域 -->
+    <view class="submit-area">
+      <!-- 未答题时显示提交按钮 -->
+      <button 
+        class="submit-btn {{selectedOption === -1 || showAnswer ? 'disabled' : ''}}"
+        disabled="{{selectedOption === -1 || showAnswer}}"
+        bindtap="submitAnswer"
+        wx:if="{{!showAnswer}}"
+      >
+        提交答案
+      </button>
+      
+      <!-- 答题后显示下一题按钮（非最后一题） -->
+      <button 
+        class="next-btn"
+        bindtap="nextQuestion"
+        wx:if="{{showAnswer && currentIndex < totalCount - 1}}"
+      >
+        下一题
+      </button>
+      
+      <!-- 答题后且是最后一题时，显示完成按钮 -->
+      <button 
+        class="complete-btn"
+        bindtap="completeChallenge"
+        wx:if="{{showAnswer && showCompleteBtn}}"
+      >
+        完成挑战 🎉
+      </button>
+    </view>
+  </view>
+</view>

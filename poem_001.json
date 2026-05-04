@@ -1,0 +1,17 @@
+{
+  "_id": "poem_001",
+  "grade": 1,
+  "poemTitle": "静夜思",
+  "author": "李白",
+  "dynasty": "唐代",
+  "poemLines": [
+    "床前______，疑是地上霜。",
+    "举头望明月，低头思故乡。"
+  ],
+  "answers": ["明月光"],
+  "fullContent": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+  "explain": "这首诗写的是在寂静的月夜思念家乡的感受。",
+  "imageUrl": "",
+  "difficulty": 1,
+  "createdAt": "Date"
+}

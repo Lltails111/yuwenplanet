@@ -1,0 +1,6 @@
+<!-- pages/index/index.wxml - 过渡页 -->
+<view class="loading-container">
+  <image src="/images/planet.png" class="loading-icon" mode="aspectFit"></image>
+  <image src="/images/background-my.jpg" class="background-image" mode="aspectFill"></image>
+  <text class="loading-text">正在加载你的专属语文星球...</text>
+</view>

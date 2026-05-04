@@ -1,0 +1,211 @@
+/* pages/grade-select/grade-select.wxss */
+.page-container {
+  width: 100vw;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 80rpx 40rpx 40rpx;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20rpx); }
+}
+
+.welcome-text {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #5c3e20;
+  text-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+  display: block;
+  margin-bottom: 16rpx;
+  font-family: "KaiTi", serif;
+}
+
+.sub-text {
+  font-size: 32rpx;
+  color: #5c3e20;
+  font-family: "SongTi", serif;
+}
+
+/* 年级卡片网格 */
+.grade-grid {
+  display: flex;
+  margin-top: 150rpx;
+  flex-direction: column;
+  gap: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+/* 年级卡片 */
+.grade-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 40rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  border: 4rpx solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 20rpx 40rpx rgba(0, 0, 0, 0.1);
+}
+
+.grade-card:active {
+  transform: scale(0.98);
+}
+
+.grade-card.selected {
+  border-color: #ff9f4b;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20rpx 60rpx rgba(255, 159, 75, 0.3);
+}
+
+/* 年级圆圈 - 公共样式 */
+.grade-circle {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30rpx;
+  box-shadow: 0 10rpx 20rpx rgba(0, 0, 0, 0.15);
+  color: #fff;
+}
+
+/* 各年级不同颜色 */
+.grade-circle.grade-1 {
+  background: linear-gradient(135deg, #ff9f4b, #ff6b4b);
+}
+
+.grade-circle.grade-2 {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.grade-circle.grade-3 {
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+}
+
+.circle-number {
+  font-size: 38rpx;
+  font-weight: bold;
+  line-height: 1;
+  margin-bottom: 4rpx;
+  color: #fff;
+  font-family: "Arial", sans-serif;
+}
+
+.circle-label {
+  font-size: 38rpx;
+  opacity: 0.9;
+  color: #fff;
+  font-family: "SongTi", serif;
+}
+
+/* 年级信息区域 */
+.grade-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.grade-number {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #5c3e20;
+  font-family: "KaiTi", serif;
+  margin-bottom: 8rpx;
+}
+
+.grade-desc {
+  font-size: 28rpx;
+  color: #a67b5b;
+  font-family: "SongTi", serif;
+}
+
+/* 勾选标记 */
+.check-mark {
+  width: 48rpx;
+  height: 48rpx;
+  background: #ff9f4b;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4rpx solid #fff;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.1);
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}
+
+/* 底部按钮区域 */
+.button-area {
+  margin-top: 100rpx;
+  text-align: center;
+  width: 100%;
+}
+
+.confirm-btn {
+  width: auto;
+  padding:0 10rpx;
+  height: 100rpx;
+  background:#ff9f4b;
+  border-radius: 60rpx;
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  border: none;
+  box-shadow: 0 20rpx 40rpx rgba(255, 107, 75, 0.4);
+  margin-bottom: 30rpx;
+  transition: all 0.3s ease;
+}
+
+.confirm-btn:active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+.confirm-btn.disabled {
+  background: linear-gradient(135deg, #cccccc, #999999);
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+.arrow-icon {
+  width: 40rpx;
+  height: 40rpx;
+  filter: brightness(0) invert(1);
+}
+
+.tip-text {
+  font-size: 26rpx;
+  color: rgba(0, 0, 0, 0.533);
+  font-family: "SongTi", serif;
+}
+
+/* 大屏适配 */
+@media screen and (min-width: 768px) {
+  .content-wrapper {
+    max-width: 800rpx;
+    margin: 0 auto;
+  }
+}

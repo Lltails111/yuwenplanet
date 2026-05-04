@@ -1,0 +1,69 @@
+<!-- pages/grade-select/grade-select.wxml -->
+<view class="page-container" style="background-image: url('{{backgroundImage}}');">
+  
+  <view class="content-wrapper">
+    <!-- 顶部装饰 -->
+    <view class="decor-top">
+      <!-- <image src="/images/icons/planet.png" class="planet-icon" mode="aspectFit"></image>-->
+      <text class="welcome-text">欢迎来到语文星球</text>
+      <text class="sub-text">请选择你的年级</text>
+    </view>
+    
+    <!-- 年级卡片选择区 -->
+    <view class="grade-grid">
+      <!-- 一年级 -->
+      <view class="grade-card {{selectedGrade === 1 ? 'selected' : ''}}" 
+            bindtap="selectGrade" data-grade="1">
+        <view class="grade-circle grade-1">
+          <text class="circle-number">初</text>
+          <text class="circle-label">一</text>
+        </view>
+        <view class="grade-info">
+          <text class="grade-number">品文悟理</text>
+          <text class="grade-desc">拼音识字 · 简单句子</text>
+        </view>
+        <view class="check-mark" wx:if="{{selectedGrade === 1}}">✓</view>
+      </view>
+      
+      <!-- 二年级 -->
+      <view class="grade-card {{selectedGrade === 2 ? 'selected' : ''}}" 
+            bindtap="selectGrade" data-grade="2">
+        <view class="grade-circle grade-2">
+          <text class="circle-number">初</text>
+          <text class="circle-label">二</text>
+        </view>
+        <view class="grade-info">
+          <text class="grade-number">析法明情</text>
+          <text class="grade-desc">文学常识 · 成语积累</text>
+        </view>
+        <view class="check-mark" wx:if="{{selectedGrade === 2}}">✓</view>
+      </view>
+      
+      <!-- 三年级 -->
+      <view class="grade-card {{selectedGrade === 3 ? 'selected' : ''}}" 
+            bindtap="selectGrade" data-grade="3">
+        <view class="grade-circle grade-3">
+          <text class="circle-number">初</text>
+          <text class="circle-label">三</text>
+        </view>
+        <view class="grade-info">
+          <text class="grade-number">论道识体</text>
+          <text class="grade-desc">思辨与整合，辨识文体</text>
+        </view>
+        <view class="check-mark" wx:if="{{selectedGrade === 3}}">✓</view>
+      </view>
+    </view>
+    
+    <!-- 底部按钮 -->
+    <view class="button-area">
+      <button class="confirm-btn {{selectedGrade ? '' : 'disabled'}}" 
+              disabled="{{!selectedGrade}}"
+              bindtap="confirmGrade">
+        <text>开启学习之旅</text>
+      </button>
+      
+      <!-- 提示文字 -->
+      <text class="tip-text">后续可在「设置」中随时修改年级</text>
+    </view>
+  </view>
+</view>

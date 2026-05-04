@@ -1,0 +1,218 @@
+<!-- packageTask/task-char/task-char.wxml -->
+<view class="page-container">
+  
+  <!-- 头部 -->
+  <view class="task-header">
+    <view class="header-left">
+      <text class="header-title">形近字组词</text>
+    </view>
+    <view class="header-right">
+      <view class="select-btn" bindtap="toggleQuestionList">
+        <text>📚 选题</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 题目列表抽屉 -->
+  <view class="question-drawer {{showQuestionList ? 'show' : ''}}" catchtap="toggleQuestionList">
+    <view class="drawer-content" catchtap>
+      <view class="drawer-header">
+        <text class="drawer-title">📖 题目列表</text>
+        <view class="close-btn" bindtap="toggleQuestionList">✕</view>
+      </view>
+      <scroll-view scroll-y class="drawer-list">
+        <view 
+          class="question-item {{item.index === currentIndex ? 'active' : ''}} {{item.isAnswered ? 'answered' : ''}}"
+          wx:for="{{questionList}}"
+          wx:key="index"
+          data-index="{{item.index}}"
+          bindtap="goToQuestion"
+        >
+          <view class="item-number">{{item.index + 1}}</view>
+          <view class="item-info">
+            <text class="item-title">{{item.title}}</text>
+          </view>
+          <view class="item-status">
+            <text wx:if="{{item.isAnswered}}" class="status-done">✓</text>
+            <text wx:else class="status-pending">○</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+  
+  <!-- 加载中状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-animation">
+      <view class="dot-flashing"></view>
+      <text>题目加载中...</text>
+    </view>
+  </view>
+  
+  <!-- 主要内容区 -->
+  <view class="main-content" wx:else>
+    
+    <!-- 进度和导航 -->
+    <view class="nav-section">
+      <view class="nav-buttons">
+        <view class="nav-btn prev" bindtap="prevQuestion">
+          <text>〈 上一题</text>
+        </view>
+        <view class="progress-badge">{{currentIndex + 1}}/{{totalCount}}</view>
+        <view class="nav-btn next" bindtap="nextQuestion">
+          <text>下一题 〉</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 滚动内容区 -->
+    <scroll-view scroll-y class="scroll-area" enhanced="{{true}}" enable-flex="{{true}}">
+    
+      <!-- 形近字对比卡片 -->
+      <view class="char-compare-card">
+        <view class="card-title">📖 形近字对比</view>
+        <view class="compare-grid compare-{{characters.length}}">
+          <view 
+            class="char-box {{item.char === currentChar ? 'active' : ''}} {{item.completed ? 'completed' : ''}}"
+            wx:for="{{characters}}"
+            wx:key="index"
+            bindtap="selectChar"
+            data-char="{{item.char}}"
+            style="background: {{item.completed ? '#67c23a' : (item.char === currentChar ? '#ff9f4b' : item.color)}}"
+          >
+            <text class="char-text">{{item.char}}</text>
+            <view class="check-badge" wx:if="{{item.completed}}">✓</view>
+          </view>
+        </view>
+        <view class="compare-desc">
+          <text wx:if="{{currentChar}}">当前正在为「{{currentChar}}」组词</text>
+          <text wx:else>请点击上方形近字开始组词</text>
+        </view>
+        
+        <!-- 收藏按钮 -->
+        <view class="favorite-word" bindtap="toggleFavorite">
+          <image src="/images/icons/{{isFavorite ? 'star-filled' : 'star'}}.png" class="favorite-icon"></image>
+          <text class="favorite-text">{{isFavorite ? '已收藏' : '收藏本题'}}</text>
+        </view>
+      </view>
+      
+      <!-- 当前形近字的组词区域 -->
+      <view class="current-word-area" wx:if="{{currentChar && !getCharCompleted(currentChar) && !showAnswer}}">
+        <view class="area-title">
+          <text>✨ 为「{{currentChar}}」组词</text>
+          <text class="area-tip">{{currentUserWord.length}}/{{maxWordLength}}个字</text>
+        </view>
+        
+        <!-- 用户组词槽位 -->
+        <view class="user-word-box">
+          <view 
+            class="word-slot {{currentUserWord.length > idx ? 'filled' : ''}}"
+            wx:for="{{maxWordLength}}"
+            wx:key="index"
+            wx:if="{{index < currentUserWord.length}}"
+          >
+            <text>{{currentUserWord[index]}}</text>
+          </view>
+          <view 
+            class="word-slot empty-slot"
+            wx:for="{{maxWordLength - currentUserWord.length}}"
+            wx:key="index"
+          >
+            <text class="placeholder">____</text>
+          </view>
+        </view>
+        
+        <!-- 操作按钮 -->
+        <view class="word-actions" wx:if="{{currentUserWord.length > 0}}">
+          <view class="action-clear" bindtap="clearCurrentWord">清空</view>
+          <view class="action-remove" bindtap="removeLastChar">删除</view>
+        </view>
+        
+        <!-- 确认按钮 -->
+        <view class="confirm-area">
+          <button class="confirm-btn" bindtap="confirmCurrentWord" disabled="{{currentUserWord.length === 0}}">
+            确认「{{currentChar}}」的组词
+          </button>
+        </view>
+      </view>
+      
+      <!-- 已完成的形近字答案展示 -->
+      <view class="completed-words-area" wx:if="{{completedCount > 0 && !showAnswer}}">
+        <view class="area-title">✅ 已完成组词</view>
+        <view class="completed-list">
+          <view class="completed-item" wx:for="{{characters}}" wx:key="index" wx:if="{{item.completed}}">
+            <view class="completed-char" style="background: {{item.color}}">
+              <text>{{item.char}}</text>
+            </view>
+            <text class="completed-word">{{item.userWordStr}}</text>
+            <text class="completed-status">✓</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 可选字块区（居中显示） -->
+      <view class="word-blocks-area" wx:if="{{currentChar && !getCharCompleted(currentChar) && !showAnswer}}">
+        <view class="area-title">📦 可选字块</view>
+        <view class="blocks-grid">
+          <view 
+            class="block-item {{item.used ? 'used' : ''}}"
+            wx:for="{{currentAvailableBlocks}}"
+            wx:key="index"
+            bindtap="selectBlock"
+            data-index="{{index}}"
+            data-char="{{item.char}}"
+          >
+            <text>{{item.char}}</text>
+          </view>
+        </view>
+        <view class="blocks-tip" wx:if="{{currentAvailableBlocks.length === 0}}">
+          <text>✅ 所有字块已用完，请点击「确认」完成当前组词</text>
+        </view>
+      </view>
+      
+      <!-- 答题后显示正确答案和解析 -->
+      <view class="answer-hint" wx:if="{{showAnswer}}">
+        <view class="hint-header">
+          <image src="/images/icons/hint.png" class="hint-icon"></image>
+          <text class="hint-title">正确答案</text>
+        </view>
+        <view class="correct-words-list">
+          <view class="correct-item" wx:for="{{characters}}" wx:key="index">
+            <view class="correct-char" style="background: {{item.color}}">
+              <text>{{item.char}}</text>
+            </view>
+            <text class="correct-word">{{item.correctWord}}</text>
+            <text wx:if="{{item.userWordStr !== item.correctWord}}" class="user-wrong">（你的答案：{{item.userWordStr}}）</text>
+            <text wx:else class="user-correct">✓</text>
+          </view>
+        </view>
+        <view class="explain-text" wx:if="{{currentQuestion.explain}}">
+          <text>{{currentQuestion.explain}}</text>
+        </view>
+      </view>
+      
+      <!-- 底部安全区域 -->
+      <view class="bottom-safe-area"></view>
+      
+    </scroll-view>
+    
+    <!-- 按钮区域 -->
+    <view class="button-area">
+      <button 
+        class="next-btn"
+        bindtap="nextQuestion"
+        wx:if="{{showAnswer && currentIndex < totalCount - 1}}"
+      >
+        下一题
+      </button>
+      
+      <button 
+        class="complete-btn"
+        bindtap="completeChallenge"
+        wx:if="{{showAnswer && showCompleteBtn && allQuestionsAnswered}}"
+      >
+        完成挑战 🎉
+      </button>
+    </view>
+  </view>
+</view>

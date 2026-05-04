@@ -1,0 +1,15 @@
+{
+  "_id": "003",
+  "grade": 1,
+  "characters": [
+    { "char": "辨", "correctWord": "分辨" },
+    { "char": "辩", "correctWord": "辩论" },
+    { "char": "瓣", "correctWord": "花瓣" }
+  ],
+  "allBlocks": [
+    { "char": "辨", "origin": "辨" }, { "char": "分", "origin": "辨" },
+    { "char": "辩", "origin": "辩" }, { "char": "论", "origin": "辩" },
+    { "char": "瓣", "origin": "瓣" }, { "char": "花", "origin": "瓣" }
+  ],
+  "explain": "辨：分辨；辩：辩论；瓣：花瓣"
+}

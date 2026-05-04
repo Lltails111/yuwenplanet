@@ -1,0 +1,16 @@
+  {
+    "_id": "poem_002",
+    "grade": 2,
+    "poemTitle": "登鹳雀楼",
+    "author": "王之涣",
+    "dynasty": "唐代",
+    "poemLines": ["白日依山尽，黄河______。", "欲穷______，更上一层楼。"],
+    "answers": ["入海流", "千里目"],
+    "fullContent": "白日依山尽，黄河入海流。欲穷千里目，更上一层楼。",
+    "explain": "这首诗写诗人登楼所见，表达了积极进取的精神。",
+    "imageUrl": "",
+    "difficulty": 2,
+    "createdAt": "Date"
+  }
+  
+   

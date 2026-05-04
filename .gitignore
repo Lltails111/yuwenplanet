@@ -1,0 +1,13 @@
+# WeChat Mini Program - private config (contains personal settings)
+project.private.config.json
+
+# Dependencies
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

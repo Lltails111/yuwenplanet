@@ -1,0 +1,14 @@
+{
+    "_id": "poem_003",
+    "grade": 3,
+    "poemTitle": "春望",
+    "author": "杜甫",
+    "dynasty": "唐代",
+    "poemLines": ["国破山河在，城春草木深。", "感时花溅泪，______。"],
+    "answers": ["恨别鸟惊心"],
+    "fullContent": "国破山河在，城春草木深。感时花溅泪，恨别鸟惊心。",
+    "explain": "这首诗表达了诗人忧国忧民的情感。",
+    "difficulty": 3,
+    "imageUrl": "",
+    "createdAt": "Date"
+}

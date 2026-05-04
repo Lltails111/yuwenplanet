@@ -1,0 +1,77 @@
+<!-- packageHome/home/home.wxml -->
+<view class="page-container">
+  
+  <!-- 内容容器 - 负责滚动 -->
+  <view class="content-scroll">
+    
+    <!-- 每日好句好段卡片 -->
+    <view class="sentence-section">
+      <view class="section-header">
+        <text class="section-title">📖 每日好句好段</text>
+        <text class="section-date">{{currentDate}}</text>
+      </view>
+      
+      <view class="sentence-card" wx:if="{{sentence}}">
+        <view class="sentence-category" wx:if="{{sentence.category}}">{{sentence.category}}</view>
+        <view class="sentence-content">
+          <text>{{sentence.content || '秋天的枫叶像一团团燃烧的火焰，又像一只只火红的蝴蝶在空中翩翩起舞。'}}</text>
+        </view>
+      </view>
+      
+      <!-- 无数据时显示简洁占位 -->
+      <view class="sentence-card loading-card" wx:else>
+        <view class="loading-text">
+          <text>加载好句中...</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 垂直排列的三个功能框 -->
+    <view class="functions-section">
+      
+      <!-- 形近字组词 -->
+      <view class="function-item {{taskStatus.char ? 'completed' : ''}}" bindtap="goToTask" data-task="char">
+        <view class="function-content">
+          <view class="function-icon-emoji">🔤</view>
+          <view class="function-info">
+            <text class="function-name">形近字组词</text>
+            <text class="function-desc">区分易混汉字，正确组词</text>
+          </view>
+          <view class="function-status" wx:if="{{taskStatus.char}}">✓</view>
+        </view>
+      </view>
+      
+      <!-- 易错拼音 -->
+      <view class="function-item {{taskStatus.pinyin ? 'completed' : ''}}" bindtap="goToTask" data-task="pinyin">
+        <view class="function-content">
+          <view class="function-icon-emoji">🔊</view>
+          <view class="function-info">
+            <text class="function-name">易错拼音</text>
+            <text class="function-desc">辨析多音字、前后鼻音</text>
+          </view>
+          <view class="function-status" wx:if="{{taskStatus.pinyin}}">✓</view>
+        </view>
+      </view>
+      
+      <!-- 古诗词填空 -->
+      <view class="function-item {{taskStatus.poem ? 'completed' : ''}}" bindtap="goToTask" data-task="poem">
+        <view class="function-content">
+          <view class="function-icon-emoji">📜</view>
+          <view class="function-info">
+            <text class="function-name">诗词天地</text>
+            <text class="function-desc">经典诗词名句填空</text>
+          </view>
+          <view class="function-status" wx:if="{{taskStatus.poem}}">✓</view>
+        </view>
+      </view>
+      
+      <!-- 任务完成提示 -->
+      <view class="task-complete-tip" wx:if="{{allTasksCompleted && !todaySigned}}" bindtap="goToSign">
+        <text>🎉 今日任务完成 🎉</text>
+      </view>
+    </view>
+    
+    <!-- 底部留白 -->
+    <view class="bottom-spacer"></view>
+  </view>
+</view>

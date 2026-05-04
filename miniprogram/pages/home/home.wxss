@@ -1,0 +1,282 @@
+/* pages/index-grade1/index-grade1.wxss */
+.page-container {
+  background: linear-gradient(145deg, #f8f0e6 0%, #f5e6d3 100%);
+  min-height: 100vh;
+  width: 100vw;
+}
+
+/* 滚动内容区 */
+.content-scroll {
+  position: relative;
+  z-index: 1;
+  height: 100vh;  
+  overflow-y: auto;  
+  -webkit-overflow-scrolling: touch;  
+  padding: 30rpx 30rpx 140rpx; 
+  box-sizing: border-box;
+}
+
+/* 每日好句部分 */
+.sentence-section {
+  width: 90%;
+  margin-bottom: 40rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20rpx;
+  padding: 0 10rpx;
+}
+
+.section-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 2rpx 2rpx 8rpx rgba(0, 0, 0, 0.3);
+  letter-spacing: 2rpx;
+}
+
+.section-date {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 8rpx 24rpx;
+  border-radius: 40rpx;
+  backdrop-filter: blur(5px);
+}
+
+/* 好句卡片 */
+.sentence-card {
+  width: 100%;
+  min-height: 350rpx;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 40rpx;
+  padding: 40rpx;
+  box-shadow: 0 20rpx 40rpx rgba(0, 0, 0, 0.2);
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sentence-category {
+  display: inline-block;
+  background: rgba(255, 159, 75, 0.9);
+  color: #fff;
+  font-size: 26rpx;
+  padding: 8rpx 30rpx;
+  border-radius: 40rpx;
+  align-self: flex-start;
+  margin-bottom: 30rpx;
+}
+
+.sentence-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20rpx 0;
+}
+
+.sentence-content text {
+  font-size: 42rpx;
+  line-height: 1.7;
+  color: #5c3e20;
+  font-family: "KaiTi", "楷体", serif;
+  text-align: center;
+}
+
+/* 加载卡片 */
+.loading-card {
+  min-height: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-text text {
+  font-size: 32rpx;
+  color: #8b5a2b;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 20rpx 40rpx;
+  border-radius: 60rpx;
+}
+
+/* 功能框区域 - 垂直排列 */
+.functions-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+/* 单个功能框 */
+.function-item {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 32rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.function-item:active {
+  transform: translateY(-4rpx);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, 0.15);
+}
+
+.function-item.completed {
+  background: rgba(240, 249, 235, 0.85);
+  border-color: rgba(103, 194, 58, 0.5);
+}
+
+.function-content {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  position: relative;
+}
+
+.function-icon-emoji {
+  width: 100rpx;
+  height: 100rpx;
+  background: rgba(0,0,0,0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64rpx;
+}
+
+.function-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.function-name {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #5c3e20;
+  margin-left: 20px;
+  margin-bottom: 8rpx;
+}
+
+.function-desc {
+  font-size: 26rpx;
+  margin-left: 20px;
+  color: #8b6f4c;
+  opacity: 0.8;
+}
+
+.function-status {
+  width: 60rpx;
+  height: 60rpx;
+  background: #67c23a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  border: 4rpx solid #fff;
+}
+
+.check-icon {
+  width: 36rpx;
+  height: 36rpx;
+  filter: brightness(0) invert(1);
+}
+
+/* 进度条 */
+.progress-bar {
+  height: 6rpx;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #67c23a, #95d475);
+  transition: width 0.3s ease;
+}
+
+/* 任务完成提示 */
+.task-complete-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 215, 175, 0.9);
+  backdrop-filter: blur(5px);
+  border-radius: 60rpx;
+  padding: 24rpx 30rpx;
+  margin: 20rpx 0;
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+  gap: 16rpx;
+}
+
+.tip-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.task-complete-tip text {
+  font-size: 30rpx;
+  color: #b45f2b;
+  font-weight: 500;
+}
+
+/* 底部固定导航栏容器 */
+.tabbar-fixed {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent;  /* 透明背景，让导航栏自己的样式生效 */
+  pointer-events: auto;     /* 确保可点击 */
+}
+
+/* 底部留白 - 防止内容被导航栏遮挡 */
+.bottom-spacer {
+  width: 100%;
+  height: 140rpx;
+  display: block;
+}
+
+/* 大屏适配 */
+@media screen and (min-width: 768px) {
+  .content-scroll {
+    max-width: 800rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0 auto;
+  }
+  
+  .tabbar-fixed {
+    max-width: 800rpx;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

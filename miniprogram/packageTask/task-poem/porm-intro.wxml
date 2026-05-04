@@ -1,0 +1,50 @@
+<!-- pages/task-poem/poem-intro.wxml -->
+<view class="poem-intro-container" wx:if="{{poetInfo}}">
+  <view class="intro-tabs">
+    <view class="tab {{currentTab === 'intro' ? 'active' : ''}}" bindtap="switchTab" data-tab="intro">
+      作者简介
+    </view>
+    <view class="tab {{currentTab === 'life' ? 'active' : ''}}" bindtap="switchTab" data-tab="life">
+      生平故事
+    </view>
+    <view class="tab {{currentTab === 'works' ? 'active' : ''}}" bindtap="switchTab" data-tab="works">
+      代表作品
+    </view>
+  </view>
+  
+  <view class="intro-content">
+    <!-- 作者简介 -->
+    <view class="content-pane" wx:if="{{currentTab === 'intro'}}">
+      <view class="poet-header">
+        <image src="{{poetInfo.imageUrl || '/images/default-poet.png'}}" class="poet-avatar"></image>
+        <view class="poet-title">
+          <text class="poet-name">{{poetInfo.name}}</text>
+          <text class="poet-dynasty">{{poetInfo.dynasty}}</text>
+        </view>
+      </view>
+      <view class="poet-intro-text">
+        {{poetInfo.intro}}
+      </view>
+    </view>
+    
+    <!-- 生平故事 -->
+    <view class="content-pane" wx:elif="{{currentTab === 'life'}}">
+      <view class="life-timeline">
+        <view class="timeline-item" wx:for="{{poetInfo.lifeStory}}" wx:key="index">
+          <view class="timeline-year">{{item.year}}</view>
+          <view class="timeline-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 代表作品 -->
+    <view class="content-pane" wx:elif="{{currentTab === 'works'}}">
+      <view class="works-list">
+        <view class="work-item" wx:for="{{poetInfo.representativeWorks}}" wx:key="index" bindtap="viewPoem" data-poem="{{item}}">
+          <text class="work-name">{{item.name}}</text>
+          <text class="work-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
